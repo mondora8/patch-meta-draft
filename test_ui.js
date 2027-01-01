@@ -1,9 +1,9 @@
-// Plays a whole season through the real page. node test_ui.js <width> <scheme> <outdir>
+// Plays a whole season through the real page. [SITE=https://...] node test_ui.js <width> <scheme> <outdir>
 const {chromium}=require("playwright"),http=require("http"),fs=require("fs"),path=require("path"),A=require("assert");
 const [,,W="390",scheme="light",out="/tmp"]=process.argv;
 (async()=>{const srv=http.createServer((q,r)=>{const f=path.join(__dirname,"game",q.url==="/"?"index.html":q.url.slice(1));fs.existsSync(f)?(r.setHeader("content-type",f.endsWith("js")?"text/javascript":"text/html"),r.end(fs.readFileSync(f))):(r.statusCode=404,r.end())}).listen(0);
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:+W,height:W<600?844:900},colorScheme:scheme}),errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",()=>errs.push("dialog"));
-const url=`http://localhost:${srv.address().port}/`,wide=async n=>A.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"sideways scroll: "+n),shot=(n,full)=>p.screenshot({path:`${out}/${W}-${scheme}-${n}.png`,fullPage:!!full});
+const url=process.env.SITE||`http://localhost:${srv.address().port}/`,wide=async n=>A.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"sideways scroll: "+n),shot=(n,full)=>p.screenshot({path:`${out}/${W}-${scheme}-${n}.png`,fullPage:!!full});
 await p.goto(url);await p.waitForTimeout(400);await shot("start");await wide("start");
 await p.fill("#nm","<b>Zo&\"");await p.fill("#sd","demo-001");await p.click("#begin");
 A(await p.locator("#lock").isDisabled());await p.click("#slot-Vanguard");await wide("market");await shot("market");

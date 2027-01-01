@@ -2,13 +2,15 @@
 
 A fantasy esports strategy game. Draft a team under one salary cap, read the patch notes, and make one sealed move a week against your rival. This is the solo version: one player against seven computer managers over ten weeks. Every team and player is fictional, and coins cannot be bought or cashed out.
 
+Play it: https://patch-meta-draft.vercel.app
+
 ## Play it locally
 
 ```bash
 python3 -m http.server 8000 --directory game
 ```
 
-Then open http://localhost:8000. There is no build step.
+Then open http://localhost:8000. There is no build step. Pushing to `main` updates the live site (`vercel.json`).
 
 ## What is here
 
@@ -21,6 +23,7 @@ Then open http://localhost:8000. There is no build step.
 | `test_engine.js` | Plays full seasons and checks the rules every week |
 | `test_parity.py` | Checks that the JavaScript feed and scoring match Python |
 | `test_ui.js` | Plays a season through the real page (needs Playwright) |
+| `test_save.js` | Moves a season between two devices with a save code (needs Playwright) |
 
 ## Tests
 
@@ -28,7 +31,10 @@ Then open http://localhost:8000. There is no build step.
 node test_engine.js 300
 python3 test_parity.py
 node test_ui.js 390 light /tmp
+node test_save.js
 ```
+
+Put `SITE=https://patch-meta-draft.vercel.app/` in front of the last two to test the live site.
 
 ## Known limits
 
